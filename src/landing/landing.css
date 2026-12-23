@@ -863,18 +863,26 @@
   letter-spacing: -0.02em;
   color: var(--text);
 }
+.nkl-story__body {
+  --clamp: 3;
+  overflow: hidden;
+  transition: height 0.5s var(--ease);
+}
 .nkl-story__text {
   font-size: 14px;
   line-height: 20px;
   color: var(--subtle);
-  white-space: pre-line;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: var(--clamp, 3);
+  -webkit-line-clamp: 3;
   overflow: hidden;
 }
-.nkl-story.is-open .nkl-story__text {
+.nkl-story__text.is-full {
   display: block;
+  white-space: pre-line;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+  animation: nkl-fade 0.35s var(--ease);
 }
 .nkl-story__more {
   margin-top: auto;

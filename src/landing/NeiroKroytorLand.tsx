@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState, type FormEvent, type JSX, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import './landing.css';
 import { dict, type Lang } from './i18n';
 import { books, chatMeta, diplomas, shots, START_SHOT, storyAvatars, tv } from './data';
@@ -97,7 +98,6 @@ export default function NeiroKroytorLand({
   const header = useHeaderState();
   const finalInView = useInView(finalRef, '0px 0px -10% 0px');
   const [email, setEmail] = useState('');
-  const [openStory, setOpenStory] = useState<number | null>(null);
   const [box, setBox] = useState<{ set: 'books' | 'tv' | 'docs'; i: number } | null>(null);
 
   const img = (name: string) => `${assetsBase}${name}.webp`;
@@ -295,33 +295,9 @@ export default function NeiroKroytorLand({
               </Reveal>
             </div>
             <div className="nkl-scroller nkl-stories__row">
-              {t.reviews.stories.map((s, i) => {
-                const open = openStory === i;
-                return (
-                  <Reveal as="article" key={s.name} className={`nkl-story${open ? ' is-open' : ''}`} delay={i * 0.08}>
-                    <div className="nkl-story__author">
-                      <img src={img(storyAvatars[i])} alt="" width={40} height={40} loading="lazy" />
-                      <div>
-                        <b>{s.name}</b>
-                        <span>{t.reviews.source}</span>
-                      </div>
-                    </div>
-                    <p className="nkl-story__quote">«{s.quote}»</p>
-                    <p className="nkl-story__text" id={`nkl-story-${i}`}>
-                      {open ? s.text : s.text.replace(/\s*\n+\s*/g, ' ')}
-                    </p>
-                    <button
-                      type="button"
-                      className="nkl-story__more"
-                      aria-expanded={open}
-                      aria-controls={`nkl-story-${i}`}
-                      onClick={() => setOpenStory(open ? null : i)}
-                    >
-                      {open ? t.reviews.less : t.reviews.more}
-                    </button>
-                  </Reveal>
-                );
-              })}
+              {t.reviews.stories.map((s, i) => (
+                <Story key={s.name} story={s} avatar={img(storyAvatars[i])} source={t.reviews.source} more={t.reviews.more} less={t.reviews.less} id={`nkl-story-${i}`} delay={i * 0.08} />
+              ))}
             </div>
           </div>
         </section>
@@ -498,5 +474,93 @@ function ReviewsScroller({ children }: { children: ReactNode }) {
         <span style={{ transform: `translateX(${p * 199}%)` }} />
       </div>
     </>
+  );
+}
+
+/** Карточка истории. «Читать полностью» плавно раскрывает текст по высоте. */
+function Story({
+  story,
+  avatar,
+  source,
+  more,
+  less,
+  id,
+  delay,
+}: {
+  story: { name: string; quote: string; text: string };
+  avatar: string;
+  source: string;
+  more: string;
+  less: string;
+  id: string;
+  delay: number;
+}) {
+  const [open, setOpen] = useState(false);
+  const [full, setFull] = useState(false); // показан полный текст (во время раскрытия и после)
+  const body = useRef<HTMLDivElement>(null);
+  const text = useRef<HTMLParagraphElement>(null);
+
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const toggle = () => {
+    const b = body.current;
+    const p = text.current;
+    if (!b || !p) return;
+    if (!open) {
+      const from = b.offsetHeight;
+      flushSync(() => {
+        setFull(true);
+        setOpen(true);
+      });
+      if (reduced()) return;
+      const to = p.scrollHeight;
+      b.style.height = `${from}px`;
+      void b.offsetHeight;
+      b.style.height = `${to}px`;
+    } else {
+      if (reduced()) {
+        setOpen(false);
+        setFull(false);
+        return;
+      }
+      const from = b.offsetHeight;
+      const lines = parseFloat(getComputedStyle(b).getPropertyValue('--clamp')) || 3;
+      const to = parseFloat(getComputedStyle(p).lineHeight) * lines;
+      b.style.height = `${from}px`;
+      void b.offsetHeight;
+      b.style.height = `${to}px`;
+      setOpen(false);
+    }
+  };
+
+  const onEnd = (e: React.TransitionEvent) => {
+    if (e.target !== body.current || e.propertyName !== 'height') return;
+    const b = body.current;
+    if (open) b.style.height = 'auto';
+    else {
+      setFull(false);
+      b.style.height = '';
+    }
+  };
+
+  return (
+    <Reveal as="article" className={`nkl-story${open ? ' is-open' : ''}`} delay={delay}>
+      <div className="nkl-story__author">
+        <img src={avatar} alt="" width={40} height={40} loading="lazy" />
+        <div>
+          <b>{story.name}</b>
+          <span>{source}</span>
+        </div>
+      </div>
+      <p className="nkl-story__quote">«{story.quote}»</p>
+      <div className="nkl-story__body" ref={body} onTransitionEnd={onEnd}>
+        <p ref={text} className={`nkl-story__text${full ? ' is-full' : ''}`} id={id}>
+          {full ? story.text : story.text.replace(/\s*\n+\s*/g, ' ')}
+        </p>
+      </div>
+      <button type="button" className="nkl-story__more" aria-expanded={open} aria-controls={id} onClick={toggle}>
+        {open ? less : more}
+      </button>
+    </Reveal>
   );
 }
