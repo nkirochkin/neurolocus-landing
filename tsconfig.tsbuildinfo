@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/landing/Gallery.tsx","./src/landing/Lightbox.tsx","./src/landing/NeiroKroytorLand.tsx","./src/landing/data.ts","./src/landing/hooks.ts","./src/landing/i18n.ts","./src/landing/icons.tsx","./vite.config.ts"],"version":"5.9.3"}
