@@ -80,3 +80,23 @@ export function useMedia(query: string) {
   }, [query]);
   return match;
 }
+
+/** true, когда верх элемента уже поднялся в нижние 10% экрана или выше (блок достигнут или пройден). */
+export function useReached(ref: RefObject<HTMLElement | null>) {
+  const [reached, setReached] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      const el = ref.current;
+      if (!el) return;
+      setReached(el.getBoundingClientRect().top < window.innerHeight * 0.9);
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
+  }, [ref]);
+  return reached;
+}

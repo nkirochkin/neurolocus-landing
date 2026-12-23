@@ -322,7 +322,6 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding-bottom: 134px; /* место под закреплённую кнопку */
 }
 .nkl-hero__text {
   position: relative;
@@ -390,6 +389,10 @@
   flex: none;
   background: var(--accent);
 }
+.nkl-quote > div {
+  display: flex;
+  flex-direction: column;
+}
 .nkl-quote p {
   font-size: 16px;
   line-height: 22px;
@@ -404,7 +407,24 @@
   color: var(--muted);
 }
 .nkl-hero__cta {
-  display: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 38px -8px 0;
+}
+.nkl-hero__cta-sensor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.nkl-hero__cta .nkl-btn {
+  width: 100%;
+  height: 52px;
+}
+.nkl-hero__cta .nkl-trust {
+  justify-content: center;
+  gap: 12px;
 }
 
 /* Оценка */
@@ -438,10 +458,7 @@
 }
 .nkl-hero__rating {
   justify-content: center;
-  padding: 20px 0 34px;
-}
-.nkl-hero__rating--d {
-  display: none;
+  padding: 38px 0 34px;
 }
 
 /* Закреплённая кнопка (мобайл) */
@@ -804,7 +821,7 @@
 
 /* Истории */
 .nkl-stories {
-  margin-top: 32px;
+  margin-top: 52px;
 }
 .nkl-stories__head .nkl-h3 {
   max-width: 354px;
@@ -900,7 +917,8 @@
   flex-direction: column;
   gap: 22px;
 }
-.nkl-method__left {
+.nkl-method__left,
+.nkl-method__right {
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -1107,6 +1125,11 @@
   flex-direction: column;
   gap: 24px;
 }
+.nkl-final__top {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
 .nkl-final__text p {
   margin-top: 24px;
   font-size: 16px;
@@ -1205,7 +1228,7 @@
 
 /* ---------- Подвал ---------- */
 .nkl-footer {
-  padding: 28px 0 calc(48px + 120px);
+  padding: 28px 0 calc(48px + env(safe-area-inset-bottom));
   font-size: 13px;
   line-height: 19px;
 }
@@ -1291,13 +1314,14 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
+      '. media'
       'text media'
       'quote media'
       'cta media'
-      'rating media';
-    grid-template-rows: auto auto auto auto;
-    align-content: center;
-    row-gap: 28px;
+      'rating media'
+      '. media';
+    grid-template-rows: 1fr auto auto auto auto 1fr;
+    row-gap: 0;
   }
   .nkl-hero__text {
     grid-area: text;
@@ -1333,13 +1357,13 @@
   }
   .nkl-hero__quote {
     grid-area: quote;
-    margin-top: 0;
+    margin-top: 28px;
     max-width: 440px;
   }
   .nkl-quote p {
     font-size: 18px;
     line-height: 27px;
-    max-width: 341px;
+    max-width: 372px;
   }
   .nkl-quote cite {
     font-size: 14px;
@@ -1347,27 +1371,27 @@
   }
   .nkl-hero__cta {
     grid-area: cta;
-    display: flex;
-    flex-direction: column;
     gap: 16px;
+    margin: 28px 0 0;
     padding-top: 12px;
   }
   .nkl-hero__cta .nkl-btn {
     width: 358px;
     max-width: 100%;
+    height: 56px;
+  }
+  .nkl-hero__cta .nkl-trust {
+    justify-content: flex-start;
+    gap: 20px;
   }
   .nkl-hero__rating {
     grid-area: rating;
     justify-content: flex-start;
     padding: 0;
+    margin-top: 28px;
     gap: 16px;
   }
-  .nkl-hero__rating--m {
-    display: none;
-  }
-  .nkl-hero__rating--d {
-    display: flex;
-  }
+
   .nkl-hero__rating .nkl-rating__value {
     font-size: 44px;
     line-height: 49px;
@@ -1518,7 +1542,8 @@
     row-gap: 0;
     align-items: start;
   }
-  .nkl-method__left {
+  .nkl-method__left,
+  .nkl-method__right {
     gap: 0;
   }
   .nkl-author b {
@@ -1551,7 +1576,6 @@
   }
   .nkl-method__block:first-child {
     border-top: 0;
-    padding-top: 0;
   }
   .nkl-method__block h3 {
     font-size: 18px;
@@ -1709,6 +1733,15 @@
     font-size: 32px;
     line-height: 38px;
   }
+  .nkl-benefits {
+    padding-top: 0;
+  }
+  .nkl-stories {
+    margin-top: 120px;
+  }
+  .nkl-hero__media {
+    padding-bottom: 50px;
+  }
   .nkl-reviews__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1742,6 +1775,7 @@
   .nkl-hero__first {
     grid-template-columns: 1fr;
     grid-template-areas: 'text' 'media' 'quote' 'cta' 'rating';
+    grid-template-rows: none;
   }
   .nkl-hero__media {
     width: 100%;

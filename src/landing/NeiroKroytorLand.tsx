@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import './landing.css';
 import { dict, type Lang } from './i18n';
 import { books, chatMeta, diplomas, shots, START_SHOT, storyAvatars, tv } from './data';
-import { useHeaderState, useInView, useRevealOnce } from './hooks';
+import { useHeaderState, useInView, useReached, useRevealOnce } from './hooks';
 import { Gallery } from './Gallery';
 import { Lightbox } from './Lightbox';
 import {
@@ -94,9 +94,10 @@ export default function NeiroKroytorLand({
   const t = dict[lang];
   const root = useRef<HTMLDivElement>(null);
   const finalRef = useRef<HTMLElement>(null);
-  const heroRef = useRef<HTMLElement>(null);
+  const heroCtaRef = useRef<HTMLDivElement>(null);
   const header = useHeaderState();
-  const finalInView = useInView(finalRef, '0px 0px -10% 0px');
+  const finalReached = useReached(finalRef);
+  const heroCtaInView = useInView(heroCtaRef);
   const [email, setEmail] = useState('');
   const [box, setBox] = useState<{ set: 'books' | 'tv' | 'docs'; i: number } | null>(null);
 
@@ -162,7 +163,7 @@ export default function NeiroKroytorLand({
 
       <main id="top">
         {/* 01 Первый экран */}
-        <section ref={heroRef} className="nkl-hero">
+        <section className="nkl-hero">
           <div className="nkl-wrap">
             <div className="nkl-hero__first">
               <Reveal className="nkl-hero__text">
@@ -186,13 +187,14 @@ export default function NeiroKroytorLand({
                 </div>
               </Reveal>
               <Reveal className="nkl-hero__cta" delay={0.15}>
+                <div ref={heroCtaRef} className="nkl-hero__cta-sensor" aria-hidden />
                 <button type="button" className="nkl-btn" onClick={() => start('hero')}>
                   {t.hero.start}
                   <IconArrow />
                 </button>
                 <Trust items={t.hero.trust} />
               </Reveal>
-              <Reveal className="nkl-rating nkl-hero__rating nkl-hero__rating--d" delay={0.2}>
+              <Reveal className="nkl-rating nkl-hero__rating" delay={0.2}>
                 <span className="nkl-rating__value">{t.rating.value}</span>
                 <span>
                   <Stars />
@@ -200,13 +202,6 @@ export default function NeiroKroytorLand({
                 </span>
               </Reveal>
             </div>
-            <Reveal className="nkl-rating nkl-hero__rating nkl-hero__rating--m">
-              <span className="nkl-rating__value">{t.rating.value}</span>
-              <span>
-                <Stars />
-                <span className="nkl-rating__caption">{t.rating.caption}</span>
-              </span>
-            </Reveal>
           </div>
         </section>
 
@@ -429,7 +424,7 @@ export default function NeiroKroytorLand({
       </footer>
 
       {/* Закреплённая кнопка, только мобайл */}
-      <div className={`nkl-sticky${finalInView ? ' is-hidden' : ''}`}>
+      <div className={`nkl-sticky${finalReached || heroCtaInView ? ' is-hidden' : ''}`}>
         <div className="nkl-sticky__in">
           <button type="button" className="nkl-btn" onClick={() => start('sticky')}>
             {t.hero.start}
