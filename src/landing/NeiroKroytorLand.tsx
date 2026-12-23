@@ -2,7 +2,7 @@ import { useMemo, useRef, useState, type FormEvent, type JSX, type ReactNode } f
 import './landing.css';
 import { dict, type Lang } from './i18n';
 import { books, chatMeta, diplomas, shots, START_SHOT, storyAvatars, tv } from './data';
-import { useHeaderState, useInView, useReveal } from './hooks';
+import { useHeaderState, useInView, useRevealOnce } from './hooks';
 import { Gallery } from './Gallery';
 import { Lightbox } from './Lightbox';
 import {
@@ -67,10 +67,14 @@ function Trust({ items }: { items: string[] }) {
   );
 }
 
+// Плавное появление. Состояние «показан» хранится в React, а не в classList,
+// иначе при перерисовке (например, раскрытии истории) React затирает класс is-in и блок пропадает.
 function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }: { as?: keyof JSX.IntrinsicElements; delay?: number; className?: string; children: ReactNode } & Record<string, unknown>) {
   const T = Tag as 'div';
+  const ref = useRef<HTMLDivElement>(null);
+  const shown = useRevealOnce(ref);
   return (
-    <T className={`nkl-reveal ${className}`} style={{ ['--d' as string]: `${delay}s` }} {...rest}>
+    <T ref={ref} className={`nkl-reveal${shown ? ' is-in' : ''} ${className}`} style={{ ['--d' as string]: `${delay}s` }} {...rest}>
       {children}
     </T>
   );
@@ -95,7 +99,6 @@ export default function NeiroKroytorLand({
   const [email, setEmail] = useState('');
   const [openStory, setOpenStory] = useState<number | null>(null);
   const [box, setBox] = useState<{ set: 'books' | 'tv' | 'docs'; i: number } | null>(null);
-  useReveal(root);
 
   const img = (name: string) => `${assetsBase}${name}.webp`;
   const photo = theme === 'dark' ? img('photo-dark') : img('photo');

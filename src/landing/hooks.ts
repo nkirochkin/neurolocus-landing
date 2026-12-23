@@ -1,29 +1,28 @@
 import { useEffect, useState, type RefObject } from 'react';
 
-/** Плавное появление: добавляет .is-in элементам .nkl-reveal внутри root, когда они попадают в экран. */
-export function useReveal(root: RefObject<HTMLElement | null>) {
+/** Плавное появление: true с момента, когда элемент впервые попал в экран. */
+export function useRevealOnce(ref: RefObject<HTMLElement | null>) {
+  const [shown, setShown] = useState(false);
   useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const items = Array.from(el.querySelectorAll<HTMLElement>('.nkl-reveal'));
+    const el = ref.current;
+    if (!el || shown) return;
     if (!('IntersectionObserver' in window)) {
-      items.forEach((i) => i.classList.add('is-in'));
+      setShown(true);
       return;
     }
     const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-in');
-            io.unobserve(e.target);
-          }
+      ([e]) => {
+        if (e.isIntersecting) {
+          setShown(true);
+          io.disconnect();
         }
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
     );
-    items.forEach((i) => io.observe(i));
+    io.observe(el);
     return () => io.disconnect();
-  }, [root]);
+  }, [ref, shown]);
+  return shown;
 }
 
 /** Шапка: прячется при прокрутке вниз, появляется при прокрутке вверх. */
