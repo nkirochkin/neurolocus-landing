@@ -469,7 +469,7 @@
   bottom: 0;
   z-index: 40;
   padding: 36px 8px calc(6px + env(safe-area-inset-bottom));
-  transition: transform 0.4s var(--ease), opacity 0.3s var(--ease);
+  transition: transform 0.4s var(--ease), opacity 0.3s var(--ease), visibility 0s linear 0s;
 }
 .nkl-sticky::before {
   content: '';
@@ -486,6 +486,9 @@
   transform: translateY(110%);
   opacity: 0;
   pointer-events: none;
+  /* полностью убираем, иначе Safari красит свою панель в цвет скрытой кнопки */
+  visibility: hidden;
+  transition: transform 0.4s var(--ease), opacity 0.3s var(--ease), visibility 0s linear 0.4s;
 }
 .nkl-sticky__in {
   position: relative;

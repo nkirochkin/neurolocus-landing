@@ -33,6 +33,13 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    // цвет панелей браузера под текущую тему
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
+    const meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    meta.content = theme === 'dark' ? '#0e111c' : '#faf8f4';
+    document.head.appendChild(meta);
     document.documentElement.lang = lang;
   }, [theme, lang]);
 
