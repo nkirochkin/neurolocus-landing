@@ -3,6 +3,13 @@
 import { useEffect, useState } from 'react';
 import NeiroKroytorLand, { type StartSource, type Theme } from './landing/NeiroKroytorLand';
 import type { Lang } from './landing/i18n';
+import type { ShotName } from './landing/data';
+
+// В превью ночные экраны лежат в репозитории, дневные пока берутся с сервера приложения.
+// После встраивания оба набора приложение отдаёт само, этот проп не нужен.
+const APP_ORIGIN = 'https://46-224-229-207.sslip.io';
+const shotSrc = (name: ShotName, theme: Theme) =>
+  theme === 'dark' ? `/landing/shots/${name}-night.webp` : `${APP_ORIGIN}/home-land/shots/${name}-day.webp`;
 
 const read = <T extends string>(key: string, allowed: T[]): T | null => {
   try {
@@ -68,6 +75,7 @@ export default function App() {
         }}
         onStart={onStart}
         onYandex={() => onStart('final')}
+        shotSrc={shotSrc}
       />
       {toast && (
         <div

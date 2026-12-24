@@ -93,7 +93,7 @@ export function Gallery({ shots, start, labels }: Props) {
           };
           return (
             <button
-              key={s.src}
+              key={s.top + s.sub}
               type="button"
               className="nkl-gallery__item"
               style={style}
@@ -116,7 +116,7 @@ export function Gallery({ shots, start, labels }: Props) {
       </div>
       <div className="nkl-gallery__caption" aria-live="polite">
         {shots.map((s, i) => (
-          <div key={s.src} aria-hidden={i !== index}>
+          <div key={s.top + s.sub} aria-hidden={i !== index}>
             <strong>{s.top}</strong>
             <span>{s.sub}</span>
           </div>
@@ -124,7 +124,7 @@ export function Gallery({ shots, start, labels }: Props) {
       </div>
       <div className="nkl-dots">
         {shots.map((s, i) => (
-          <button key={s.src} type="button" aria-label={`${labels.slide} ${i + 1}`} aria-current={i === index} onClick={() => go(i)} />
+          <button key={s.top + s.sub} type="button" aria-label={`${labels.slide} ${i + 1}`} aria-current={i === index} onClick={() => go(i)} />
         ))}
       </div>
     </div>

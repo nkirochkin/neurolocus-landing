@@ -2,7 +2,7 @@ import { useMemo, useRef, useState, type FormEvent, type JSX, type ReactNode } f
 import { flushSync } from 'react-dom';
 import './landing.css';
 import { dict, type Lang } from './i18n';
-import { books, chatMeta, diplomas, shots, START_SHOT, storyAvatars, tv } from './data';
+import { books, chatMeta, diplomas, shots, START_SHOT, storyAvatars, tv, type ShotName } from './data';
 import { useHeaderState, useInView, useReached, useRevealOnce } from './hooks';
 import { Gallery } from './Gallery';
 import { Lightbox } from './Lightbox';
@@ -35,6 +35,11 @@ export interface NeiroKroytorLandProps {
   onYandex?: () => void;
   /** Где лежат картинки (по умолчанию /landing/). */
   assetsBase?: string;
+  /**
+   * Адрес экрана приложения для галереи. В светлой теме нужны дневные экраны, в тёмной ночные.
+   * По умолчанию берутся из приложения: /home-land/shots/{name}-{day|night}.webp
+   */
+  shotSrc?: (name: ShotName, theme: Theme) => string;
   /** Показывать ли собственную шапку лендинга. */
   showHeader?: boolean;
 }
@@ -90,6 +95,7 @@ export default function NeiroKroytorLand({
   onYandex,
   assetsBase = '/landing/',
   showHeader = true,
+  shotSrc = (name, th) => `/home-land/shots/${name}-${th === 'dark' ? 'night' : 'day'}.webp`,
 }: NeiroKroytorLandProps) {
   const t = dict[lang];
   const root = useRef<HTMLDivElement>(null);
@@ -104,7 +110,7 @@ export default function NeiroKroytorLand({
   const img = (name: string) => `${assetsBase}${name}.webp`;
   const photo = theme === 'dark' ? img('photo-dark') : img('photo');
 
-  const galleryShots = useMemo(() => shots.map((s, i) => ({ src: img(s), ...t.app.shots[i] })), [t, assetsBase]); // eslint-disable-line react-hooks/exhaustive-deps
+  const galleryShots = useMemo(() => shots.map((s, i) => ({ src: shotSrc(s, theme), ...t.app.shots[i] })), [t, theme, shotSrc]);
 
   const sets = useMemo(
     () => ({

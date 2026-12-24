@@ -1,14 +1,8 @@
 // Данные, которые не зависят от языка: картинки, реакции, время.
 
-export const shots = [
-  'shot-courses',
-  'shot-home',
-  'shot-deep',
-  'shot-analysis',
-  'shot-diagnostics',
-  'shot-audio',
-  'shot-emotions',
-] as const;
+/** Экраны приложения. Имена как в приложении: /home-land/shots/{name}-{day|night}.webp */
+export const shots = ['courses', 'home', 'deep', 'analysis', 'diagnostics', 'audio', 'emotions'] as const;
+export type ShotName = (typeof shots)[number];
 
 /** Слайд, с которого начинается галерея: «Глубинная проработка». */
 export const START_SHOT = 2;
