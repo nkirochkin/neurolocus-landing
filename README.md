@@ -45,8 +45,6 @@ import NeiroKroytorLand from './landing/NeiroKroytorLand';
   onStart={(source, email) => openAuthSheet({ email })}  // открыть окно входа
   onYandex={() => signInWithYandex()}
   assetsBase="/landing/"
-  // экраны галереи по умолчанию берутся из приложения:
-  // /home-land/shots/{name}-day.webp в светлой теме и -night.webp в тёмной
 />
 ```
 

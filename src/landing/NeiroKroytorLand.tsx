@@ -35,11 +35,8 @@ export interface NeiroKroytorLandProps {
   onYandex?: () => void;
   /** Где лежат картинки (по умолчанию /landing/). */
   assetsBase?: string;
-  /**
-   * Адрес экрана приложения для галереи. В светлой теме нужны дневные экраны, в тёмной ночные.
-   * По умолчанию берутся из приложения: /home-land/shots/{name}-{day|night}.webp
-   */
-  shotSrc?: (name: ShotName, theme: Theme) => string;
+  /** Адрес экрана приложения в галерее. По умолчанию {assetsBase}shots/{name}-night.webp */
+  shotSrc?: (name: ShotName) => string;
   /** Показывать ли собственную шапку лендинга. */
   showHeader?: boolean;
 }
@@ -95,7 +92,7 @@ export default function NeiroKroytorLand({
   onYandex,
   assetsBase = '/landing/',
   showHeader = true,
-  shotSrc = (name, th) => `/home-land/shots/${name}-${th === 'dark' ? 'night' : 'day'}.webp`,
+  shotSrc,
 }: NeiroKroytorLandProps) {
   const t = dict[lang];
   const root = useRef<HTMLDivElement>(null);
@@ -110,7 +107,10 @@ export default function NeiroKroytorLand({
   const img = (name: string) => `${assetsBase}${name}.webp`;
   const photo = theme === 'dark' ? img('photo-dark') : img('photo');
 
-  const galleryShots = useMemo(() => shots.map((s, i) => ({ src: shotSrc(s, theme), ...t.app.shots[i] })), [t, theme, shotSrc]);
+  const galleryShots = useMemo(
+    () => shots.map((s, i) => ({ src: shotSrc ? shotSrc(s) : `${assetsBase}shots/${s}-night.webp`, ...t.app.shots[i] })),
+    [t, shotSrc, assetsBase],
+  );
 
   const sets = useMemo(
     () => ({

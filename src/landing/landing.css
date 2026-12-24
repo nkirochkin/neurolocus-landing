@@ -72,7 +72,6 @@
   --avatar-text: #121628;
   --chip: #0e111c;
   --glow: rgba(43, 51, 82, 0.75);
-  --device-shadow: rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
 
@@ -564,8 +563,12 @@
   width: 100%;
   aspect-ratio: 270 / 597;
   border-radius: 16.9% / 7.65%;
-  background: #121317;
-  padding: 2.6%;
+  /* корпус #121317 и титановая рамка градиентом, как в макете */
+  border: 1.3px solid transparent;
+  background:
+    linear-gradient(#121317, #121317) padding-box,
+    linear-gradient(135deg, #d9d4cc 0%, #5b5853 35%, #2a2927 70%, #bdb7ae 100%) border-box;
+  padding: calc(2.6% - 1.3px);
   box-shadow: 0 20px 40px var(--device-shadow);
 }
 .nkl-device__screen {
@@ -601,9 +604,9 @@
 .nkl-device::after {
   content: '';
   position: absolute;
-  inset: 2.6%;
+  inset: calc(2.6% - 1.3px);
   border-radius: 14.6% / 6.6%;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), transparent 40%);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 45%);
   pointer-events: none;
 }
 .nkl-gallery__caption {
@@ -1434,6 +1437,8 @@
     margin-left: -135px;
   }
   .nkl-device {
+    border-width: 2px;
+    padding: calc(2.6% - 2px);
     box-shadow: 0 31px 62px var(--device-shadow);
   }
   .nkl-gallery__caption {
