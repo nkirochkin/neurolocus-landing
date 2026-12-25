@@ -117,10 +117,13 @@
 }
 
 /* ---------- Типографика ---------- */
+.nkl-h1 strong {
+  font-weight: 700;
+}
 .nkl-h1 {
   font-weight: 400;
-  font-size: 39px;
-  line-height: 40px;
+  font-size: clamp(32px, 9.3vw, 39px);
+  line-height: 1.08;
   letter-spacing: -0.05em;
 }
 .nkl-h2 {
@@ -323,6 +326,10 @@
   flex-direction: column;
 }
 .nkl-hero__text {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
   position: relative;
   z-index: 2;
   display: flex;
@@ -330,10 +337,13 @@
   gap: 12px;
 }
 .nkl-hero__lead {
-  font-size: 15px;
-  line-height: 22px;
-  color: var(--text-body);
+  width: 100%;
   max-width: 440px;
+  min-width: 0;
+  font-size: 19px;
+  line-height: 26px;
+  text-wrap: pretty;
+  color: var(--text);
 }
 .nkl-hero__media {
   position: relative;
@@ -433,8 +443,8 @@
   gap: 12px;
 }
 .nkl-rating__value {
-  font-size: 34px;
-  line-height: 38px;
+  font-size: 46px;
+  line-height: 1.1;
   font-weight: 500;
   letter-spacing: -0.02em;
   color: var(--text);
@@ -455,10 +465,7 @@
   line-height: 18px;
   color: var(--text-body);
 }
-.nkl-hero__rating {
-  justify-content: center;
-  padding: 38px 0 34px;
-}
+
 
 /* Закреплённая кнопка (мобайл) */
 .nkl-sticky {
@@ -510,7 +517,7 @@
 /* ---------- Секции ---------- */
 .nkl-section {
   position: relative;
-  padding: 56px 0;
+  padding: 28px 0;
 }
 
 /* ---------- Галерея приложения ---------- */
@@ -678,8 +685,8 @@
   gap: 12px;
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 16px;
-  line-height: 23px;
+  font-size: 18px;
+  line-height: 25px;
   color: var(--text);
 }
 .nkl-benefit:last-child {
@@ -704,24 +711,7 @@
 .nkl-reviews__head {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-.nkl-mini-rating {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 15px;
-  line-height: 20px;
-  color: var(--muted);
-}
-.nkl-mini-rating svg {
-  width: 14px;
-  height: 14px;
-  color: var(--accent);
-}
-.nkl-mini-rating b {
-  font-weight: 500;
-  color: var(--text);
+  gap: 20px;
 }
 .nkl-scroller {
   display: flex;
@@ -987,14 +977,14 @@
 }
 .nkl-method__block h3 {
   font-weight: 500;
-  font-size: 16px;
-  line-height: 23px;
-  color: var(--text);
+  font-size: 19px;
+  line-height: 26px;
+  color: var(--btn);
 }
 .nkl-method__block p {
   margin-top: 6px;
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 17px;
+  line-height: 25px;
   color: var(--text-body);
 }
 .nkl-proof {
@@ -1324,9 +1314,9 @@
       'text media'
       'quote media'
       'cta media'
-      'rating media'
+
       '. media';
-    grid-template-rows: 1fr auto auto auto auto 1fr;
+    grid-template-rows: 1fr auto auto auto 1fr;
     row-gap: 0;
   }
   .nkl-hero__text {
@@ -1339,8 +1329,8 @@
     letter-spacing: -0.025em;
   }
   .nkl-hero__lead {
-    font-size: 19px;
-    line-height: 30px;
+    font-size: 22px;
+    line-height: 31px;
   }
   .nkl-hero__media {
     grid-area: media;
@@ -1390,23 +1380,17 @@
     justify-content: flex-start;
     gap: 20px;
   }
-  .nkl-hero__rating {
-    grid-area: rating;
-    justify-content: flex-start;
-    padding: 0;
-    margin-top: 28px;
+  .nkl-rating {
     gap: 16px;
   }
-
-  .nkl-hero__rating .nkl-rating__value {
-    font-size: 44px;
-    line-height: 49px;
+  .nkl-rating__value {
+    font-size: 60px;
   }
-  .nkl-hero__rating .nkl-stars svg {
+  .nkl-stars svg {
     width: 16px;
     height: 16px;
   }
-  .nkl-hero__rating .nkl-rating__caption {
+  .nkl-rating__caption {
     font-size: 16px;
     line-height: 21px;
   }
@@ -1468,7 +1452,7 @@
     background: none;
     border-radius: 0;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
     text-align: left;
   }
@@ -1479,7 +1463,7 @@
     padding: 28px 0 0;
     border-bottom: 0;
     border-top: 1px solid var(--line);
-    font-size: 17px;
+    font-size: 18px;
     line-height: 26px;
   }
   .nkl-benefit__icon {
@@ -1494,23 +1478,12 @@
 
   /* отзывы */
   .nkl-reviews__head {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 40px;
+    gap: 24px;
   }
   .nkl-reviews__head .nkl-h2 {
     max-width: 720px;
   }
-  .nkl-mini-rating {
-    font-size: 16px;
-    line-height: 24px;
-    flex: none;
-  }
-  .nkl-mini-rating svg {
-    width: 16px;
-    height: 16px;
-  }
+
   .nkl-reviews__grid {
     margin-top: 48px;
     gap: 24px;
@@ -1586,12 +1559,12 @@
     border-top: 0;
   }
   .nkl-method__block h3 {
-    font-size: 18px;
+    font-size: 21px;
     line-height: 26px;
   }
   .nkl-method__block p {
     margin-top: 8px;
-    font-size: 17px;
+    font-size: 18px;
     line-height: 27px;
   }
   .nkl-proof {
@@ -1741,6 +1714,9 @@
     font-size: 32px;
     line-height: 38px;
   }
+  .nkl-benefits__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .nkl-benefits {
     padding-top: 0;
   }
@@ -1782,7 +1758,7 @@
 @media (min-width: 768px) and (max-width: 899px) {
   .nkl-hero__first {
     grid-template-columns: 1fr;
-    grid-template-areas: 'text' 'media' 'quote' 'cta' 'rating';
+    grid-template-areas: 'text' 'media' 'quote' 'cta';
     grid-template-rows: none;
   }
   .nkl-hero__media {

@@ -16,6 +16,8 @@ import {
   IconLayers,
   IconLock,
   IconSearch,
+  IconTimer,
+  IconMoon,
   IconStar,
   IconYandex,
   LogoMark,
@@ -41,7 +43,7 @@ export interface NeiroKroytorLandProps {
   showHeader?: boolean;
 }
 
-const benefitIcons = [IconBrain, IconChat, IconSearch, IconHead, IconLayers];
+const benefitIcons = [IconBrain, IconSearch, IconTimer, IconMoon, IconChat, IconHead, IconLayers];
 
 function Stars() {
   return (
@@ -172,14 +174,14 @@ export default function NeiroKroytorLand({
         <section className="nkl-hero">
           <div className="nkl-wrap">
             <div className="nkl-hero__first">
-              <Reveal className="nkl-hero__text">
+              <div className="nkl-hero__text">
                 <h1 className="nkl-h1">
-                  {t.hero.title}
+                  <strong>{t.hero.title}</strong>
                   <br />
                   {t.hero.titleAccent}
                 </h1>
                 <p className="nkl-hero__lead">{t.hero.subtitle}</p>
-              </Reveal>
+              </div>
               <Reveal className="nkl-hero__media" delay={0.15}>
                 <div className="nkl-hero__glow" />
                 <div className="nkl-hero__photo">
@@ -199,13 +201,6 @@ export default function NeiroKroytorLand({
                   <IconArrow />
                 </button>
                 <Trust items={t.hero.trust} />
-              </Reveal>
-              <Reveal className="nkl-rating nkl-hero__rating" delay={0.2}>
-                <span className="nkl-rating__value">{t.rating.value}</span>
-                <span>
-                  <Stars />
-                  <span className="nkl-rating__caption">{t.rating.caption}</span>
-                </span>
               </Reveal>
             </div>
           </div>
@@ -249,11 +244,14 @@ export default function NeiroKroytorLand({
         <section className="nkl-section nkl-reviews">
           <div className="nkl-wrap">
             <Reveal className="nkl-reviews__head">
+              <div className="nkl-rating">
+                <span className="nkl-rating__value">{t.rating.value}</span>
+                <span>
+                  <Stars />
+                  <span className="nkl-rating__caption">{t.rating.caption}</span>
+                </span>
+              </div>
               <h2 className="nkl-h2 nkl-pre">{t.reviews.title}</h2>
-              <span className="nkl-mini-rating">
-                <IconStar />
-                <b>{t.rating.value}</b>· {t.rating.caption}
-              </span>
             </Reveal>
           </div>
           <ReviewsScroller>

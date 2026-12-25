@@ -99,3 +99,16 @@ export const IconStar = (p: P) => (
     />
   </svg>
 );
+
+export const IconTimer = (p: P) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden {...p}>
+    <circle cx="12" cy="14" r="8" />
+    <path d="M10 2h4M12 2v4M18 8l2-2M12 14l3-4" />
+  </svg>
+);
+
+export const IconMoon = (p: P) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden {...p}>
+    <path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z" />
+  </svg>
+);

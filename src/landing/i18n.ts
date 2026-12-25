@@ -11,13 +11,13 @@ const ru = {
     title: 'Накрыло?', // auth_land_title
     titleAccent: 'Отпустит за вечер.', // auth_land_title_accent
     subtitle:
-      'Одно приложение вместо долгих разговоров, ожидания записи и лишних денег. 4 минуты диалога, чтобы найти причину. 15 минут аудиопрактики – чтобы её проработать.', // homeb_subtitle
+      'Приложение поможет найти причину и проработать её за 15 минут.', // homeb_subtitle
     quote: '«Я 15 лет работаю с людьми лично. Теперь мой метод доступен вам 24/7»', // homeb_author_quote
     quoteCaption: 'Алексей Кройтор, автор метода', // homeb_author_caption
     start: 'Начать',
     trust: ['3 дня бесплатно', 'Без карты', 'Конфиденциально'],
   },
-  rating: { value: '4,94', caption: '311 отзывов в приложении' }, // proof_reviews
+  rating: { value: '4,94', caption: '311 оценок в приложении' }, // proof_reviews
   app: {
     title: 'Всё для внутренней работы\nв одном приложении', // home_shot_0_top + plaque
     prev: 'Назад',
@@ -38,11 +38,13 @@ const ru = {
     title: 'Как на личной сессии. Только 24/7', // homeb_benefits_title
     items: [
       'Авторская методика, а не советы ИИ-чата',
-      'Расскажете то, что не рассказали бы никому. Конфиденциально',
       'Найдёте глубинную причину того, что не отпускает неделями',
+      '4 минуты диалога, 15 минут проработки',
+      'Без записи и ожидания, даже в 3 часа ночи',
+      'Расскажете то, что не рассказали бы никому. Конфиденциально',
       'Персональная проработка: можно выбрать голос Кройтора',
       'Любой запрос: деньги, отношения, тревога, обида',
-    ], // homeb_benefit_1..5
+    ], // homeb_benefit_1..7
   },
   reviews: {
     title: '«Как на сессию сходила\nк Алексею Кройтору»', // nk_chat_title
@@ -149,13 +151,13 @@ const en: Dict = {
     title: 'Overwhelmed?',
     titleAccent: 'It lets go by tonight.',
     subtitle:
-      'One app instead of long talks, waiting for an appointment and extra money. 4 minutes of dialogue to find the cause. 15 minutes of an audio practice to work it through.',
+      'The app helps you find the cause and work through it in 15 minutes.',
     quote: '“I have worked with people in person for 15 years. Now my method is with you 24/7”',
     quoteCaption: 'Alexey Kroytor, author of the method',
     start: 'Get started',
     trust: ['3 days free', 'No card', 'Confidential'],
   },
-  rating: { value: '4.94', caption: '311 reviews in the app' },
+  rating: { value: '4.94', caption: '311 ratings in the app' },
   app: {
     title: 'Everything for inner work\nin one app',
     prev: 'Previous',
@@ -175,8 +177,10 @@ const en: Dict = {
     title: 'Like a private session. Only 24/7',
     items: [
       "The author's method, not AI-chat advice",
-      'Tell what you would tell no one. Confidentially',
-      'Find the deep cause of what has not let go for weeks',
+      "Find the root cause of what's been bothering you for weeks",
+      '4 minutes of dialogue, 15 minutes to work through it',
+      'No appointment or waiting, even at 3 a.m.',
+      "Share what you wouldn't tell anyone else. It's confidential.",
       "A personal practice: you can choose Kroytor's voice",
       'Any request: money, relationships, anxiety, resentment',
     ],
