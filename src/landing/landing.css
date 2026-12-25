@@ -1304,32 +1304,17 @@
   .nkl-rating__caption { font-size: 16px; line-height: 21px; }
 
   /* как на личной сессии */
-  .nkl-benefits {
-    padding-top: 0;
-    text-align: center;
-  }
+  .nkl-benefits { padding-top: 0; }
   .nkl-benefits__list {
-    margin-top: 32px;
-    padding: 6px clamp(24px, 3vw, 44px);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(32px, 5vw, 72px);
-    text-align: left;
+    padding: 6px clamp(22px, 2.2vw, 32px);
   }
   .nkl-benefit {
     gap: 16px;
-    padding: 20px 0;
+    padding: 16px 0;
     line-height: 1.4;
     font-size: clamp(16px, 1.4vw, 18px);
     text-wrap: pretty;
   }
-  .nkl-benefit:last-child {
-    grid-column: 1 / -1;
-    justify-content: center;
-    border-top: 1px solid var(--line);
-  }
-  .nkl-benefit:nth-last-child(2),
-  .nkl-benefit:nth-last-child(3) { border-bottom: 0; }
   .nkl-benefit__icon { width: 44px; height: 44px; }
   .nkl-benefit__icon svg {
     width: 24px;
@@ -1599,6 +1584,21 @@
   .nkl-method__about, .nkl-final__top { grid-template-columns: 1fr; row-gap: 28px; }
 }
 @media (min-width: 900px) {
+  .nkl-benefits > .nkl-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: clamp(32px, 4vw, 64px);
+    align-items: start;
+  }
+  .nkl-benefits .nkl-h2 {
+    position: sticky;
+    top: 104px;
+    text-wrap: balance;
+    font-size: clamp(32px, 3.2vw, 44px);
+    line-height: 1.14;
+  }
+  .nkl-benefits__list { margin-top: 0; }
+
   .nkl-hero { padding: 96px 0 64px; }
   .nkl-hero__layout {
     display: grid;
