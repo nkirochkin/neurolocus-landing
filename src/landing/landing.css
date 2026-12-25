@@ -1726,6 +1726,14 @@
   .nkl-hero__media {
     padding-bottom: 50px;
   }
+  .nkl-reviews__head {
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nkl-reviews__head .nkl-rating {
+    flex: none;
+  }
   .nkl-reviews__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
