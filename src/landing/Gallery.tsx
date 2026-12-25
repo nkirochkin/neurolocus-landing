@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useMedia } from './hooks';
 
-type Shot = { src: string; top: string; sub: string };
+type Shot = { hideGreeting?: boolean; src: string; top: string; sub: string };
 
 type Props = {
   shots: Shot[];
@@ -9,9 +9,8 @@ type Props = {
   labels: { prev: string; next: string; slide: string };
 };
 
-// Геометрия из макета: центр 270 px, соседние 228 (сдвиг 300), крайние 200 (сдвиг 560, 45%).
-// На мобайле: центр 172, соседние 148 (сдвиг 205), дальние за краем экрана.
-const DESKTOP = { dx: [0, 300, 560, 760], scale: [1, 228 / 270, 200 / 270, 180 / 270], dy: [0, 47, 78, 96], opacity: [1, 1, 0.45, 0] };
+// Для десктопа смещения в процентах ширины телефона, для мобильного в px.
+const DESKTOP = { dx: [0, 68, 96], scale: [1, 0.81, 0.72], dy: [0, 9.5, 14], opacity: [1, 0.48, 0] };
 const MOBILE = { dx: [0, 205, 380, 520], scale: [1, 148 / 172, 130 / 172, 120 / 172], dy: [0, 26, 40, 48], opacity: [1, 1, 0, 0] };
 
 function lerp(arr: number[], t: number) {
@@ -24,7 +23,8 @@ function lerp(arr: number[], t: number) {
 export function Gallery({ shots, start, labels }: Props) {
   const [index, setIndex] = useState(start);
   const [drag, setDrag] = useState(0); // смещение перетаскивания в слайдах
-  const isDesktop = useMedia('(min-width: 768px)');
+  const isDesktop = useMedia('(min-width: 900px)');
+  const stepPx = isDesktop ? 155 : MOBILE.dx[1];
   const geo = isDesktop ? DESKTOP : MOBILE;
   const stage = useRef<HTMLDivElement>(null);
   const dragState = useRef<{ x: number; id: number; moved: boolean } | null>(null);
@@ -43,14 +43,14 @@ export function Gallery({ shots, start, labels }: Props) {
       d.moved = true;
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     }
-    if (d.moved) setDrag(-dx / geo.dx[1]);
+    if (d.moved) setDrag(-dx / stepPx);
   };
   const onPointerUp = (e: React.PointerEvent) => {
     const d = dragState.current;
     dragState.current = null;
     if (!d || !d.moved) return;
     const dx = e.clientX - d.x;
-    const step = Math.abs(dx) > 40 ? Math.max(1, Math.round(Math.abs(dx) / geo.dx[1])) * -Math.sign(dx) : 0;
+    const step = Math.abs(dx) > 40 ? Math.max(1, Math.round(Math.abs(dx) / stepPx)) * -Math.sign(dx) : 0;
     setDrag(0);
     go(index + step);
   };
@@ -66,10 +66,18 @@ export function Gallery({ shots, start, labels }: Props) {
     return () => el.removeEventListener('keydown', onKey);
   }, [index, go]);
 
-  const pos = index + drag;
+  const pos = Math.max(0, Math.min(shots.length - 1, index + drag));
+  const unit = isDesktop ? '%' : 'px';
 
   return (
     <div className="nkl-gallery-wrap">
+      <h2 className="nkl-gallery__caption" aria-live="polite" aria-atomic="true">
+        {shots.map((s, i) => (
+          <span key={s.top} aria-hidden={i !== index}>
+            {s.top}<br />{s.sub}
+          </span>
+        ))}
+      </h2>
       <div
         ref={stage}
         className={'nkl-gallery' + (drag ? ' is-dragging' : '')}
@@ -79,7 +87,7 @@ export function Gallery({ shots, start, labels }: Props) {
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
+        onPointerCancel={() => { dragState.current = null; setDrag(0); }}
       >
         <div className="nkl-gallery__glow" />
         {shots.map((s, i) => {
@@ -87,8 +95,9 @@ export function Gallery({ shots, start, labels }: Props) {
           const a = Math.abs(o);
           const sign = Math.sign(o);
           const style: CSSProperties = {
-            transform: `translate3d(${sign * lerp(geo.dx, a)}px, ${lerp(geo.dy, a)}px, 0) scale(${lerp(geo.scale, a)})`,
+            transform: `translate3d(${sign * lerp(geo.dx, a)}${unit}, ${lerp(geo.dy, a)}${unit}, 0) scale(${lerp(geo.scale, a)})`,
             opacity: lerp(geo.opacity, a),
+            pointerEvents: a >= 2 ? 'none' : undefined,
             zIndex: 10 - Math.round(a),
           };
           return (
@@ -105,7 +114,7 @@ export function Gallery({ shots, start, labels }: Props) {
               }}
             >
               <div className="nkl-device">
-                <div className="nkl-device__screen">
+                <div className="nkl-device__screen" data-hide-greeting={s.hideGreeting || undefined}>
                   <img src={s.src} alt="" loading={a < 2 ? 'eager' : 'lazy'} draggable={false} />
                 </div>
                 <div className="nkl-device__island" />
@@ -114,18 +123,18 @@ export function Gallery({ shots, start, labels }: Props) {
           );
         })}
       </div>
-      <div className="nkl-gallery__caption" aria-live="polite">
-        {shots.map((s, i) => (
-          <div key={s.top + s.sub} aria-hidden={i !== index}>
-            <strong>{s.top}</strong>
-            <span>{s.sub}</span>
-          </div>
-        ))}
-      </div>
-      <div className="nkl-dots">
-        {shots.map((s, i) => (
-          <button key={s.top + s.sub} type="button" aria-label={`${labels.slide} ${i + 1}`} aria-current={i === index} onClick={() => go(i)} />
-        ))}
+      <div className="nkl-gallery__controls">
+        <button type="button" className="nkl-gallery__arrow" disabled={index === 0} aria-label={labels.prev} onClick={() => go(index - 1)}>
+          <svg viewBox="0 0 24 24" aria-hidden><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <div className="nkl-dots">
+          {shots.map((s, i) => (
+            <button key={s.top + s.sub} type="button" aria-label={`${labels.slide} ${i + 1}`} aria-current={i === index} onClick={() => go(i)} />
+          ))}
+        </div>
+        <button type="button" className="nkl-gallery__arrow" disabled={index === shots.length - 1} aria-label={labels.next} onClick={() => go(index + 1)}>
+          <svg viewBox="0 0 24 24" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
+        </button>
       </div>
     </div>
   );

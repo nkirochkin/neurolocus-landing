@@ -23,15 +23,14 @@ const ru = {
     prev: 'Назад',
     next: 'Дальше',
     slide: 'Слайд',
-    // порядок совпадает с макетом галереи
+    // Порядок соответствует shots в data.ts
     shots: [
       { top: 'Полезные курсы', sub: 'на каждый день' }, // home_shot_6
+      { top: 'Персональная аудиопрактика', sub: 'для нужного состояния' }, // home_shot_3
       { top: 'Всё для внутренней работы', sub: 'в одном приложении' }, // home_shot_0
       { top: 'Глубинная проработка', sub: 'по авторской методологии' }, // home_shot_1
       { top: 'Подробный экспертный', sub: 'анализ вашей ситуации' }, // home_shot_2
       { top: 'Глубинная диагностика', sub: 'истинных причин тревоги' }, // home_shot_4
-      { top: 'Персональная аудиопрактика', sub: 'для нужного состояния' }, // home_shot_3
-      { top: '15-минутная практика', sub: 'для сложных эмоций' }, // home_shot_5
     ],
   },
   benefits: {
@@ -165,12 +164,11 @@ const en: Dict = {
     slide: 'Slide',
     shots: [
       { top: 'Useful courses', sub: 'for every day' },
+      { top: 'A personal audio practice', sub: 'for the state you need' },
       { top: 'Everything for inner work', sub: 'in one app' },
       { top: 'Deep practice', sub: 'on an original method' },
       { top: 'A detailed expert', sub: 'analysis of your situation' },
       { top: 'Deep diagnostics', sub: 'of the true causes of anxiety' },
-      { top: 'A personal audio practice', sub: 'for the state you need' },
-      { top: 'A 15-minute practice', sub: 'for difficult emotions' },
     ],
   },
   benefits: {

@@ -110,7 +110,7 @@ export default function NeiroKroytorLand({
   const photo = theme === 'dark' ? img('photo-dark') : img('photo');
 
   const galleryShots = useMemo(
-    () => shots.map((s, i) => ({ src: shotSrc ? shotSrc(s) : `${assetsBase}shots/${s}-night.webp`, ...t.app.shots[i] })),
+    () => shots.map((s, i) => ({ hideGreeting: s === 'home' && !shotSrc, src: shotSrc ? shotSrc(s) : `${assetsBase}shots/${s}-night.webp`, ...t.app.shots[i] })),
     [t, shotSrc, assetsBase],
   );
 
@@ -160,10 +160,12 @@ export default function NeiroKroytorLand({
               title={theme === 'dark' ? t.header.themeLight : t.header.themeDark}
               onClick={onThemeToggle}
             >
-              <span />
-            </button>
-            <button type="button" className="nkl-btn nkl-btn--sm" onClick={() => start('header')}>
-              {t.header.start}
+              {theme === 'light' ? <IconMoon /> : (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+                </svg>
+              )}
             </button>
           </div>
         </header>
@@ -172,7 +174,7 @@ export default function NeiroKroytorLand({
       <main id="top">
         {/* 01 Первый экран */}
         <section className="nkl-hero">
-          <div className="nkl-wrap">
+          <div className="nkl-wrap nkl-hero__layout">
             <div className="nkl-hero__first">
               <div className="nkl-hero__text">
                 <h1 className="nkl-h1">
@@ -203,19 +205,8 @@ export default function NeiroKroytorLand({
                 <Trust items={t.hero.trust} />
               </Reveal>
             </div>
-          </div>
-        </section>
-
-        {/* 02 Приложение */}
-        <section className="nkl-section nkl-app">
-          <div className="nkl-wrap">
-            <Reveal as="h2" className="nkl-app__title nkl-pre">
-              {t.app.title}
-            </Reveal>
-          </div>
-          <Reveal delay={0.1}>
             <Gallery shots={galleryShots} start={START_SHOT} labels={t.app} />
-          </Reveal>
+          </div>
         </section>
 
         {/* 03 Как на личной сессии */}
