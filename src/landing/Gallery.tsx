@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useMedia } from './hooks';
 
-type Shot = { hideGreeting?: boolean; src: string; top: string; sub: string };
+type Shot = { hideTask?: boolean; src: string; top: string; sub: string };
 
 type Props = {
   shots: Shot[];
@@ -114,7 +114,7 @@ export function Gallery({ shots, start, labels }: Props) {
               }}
             >
               <div className="nkl-device">
-                <div className="nkl-device__screen" data-hide-greeting={s.hideGreeting || undefined}>
+                <div className="nkl-device__screen" data-hide-task={s.hideTask || undefined}>
                   <img src={s.src} alt="" loading={a < 2 ? 'eager' : 'lazy'} draggable={false} />
                 </div>
                 <div className="nkl-device__island" />

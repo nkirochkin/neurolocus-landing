@@ -581,14 +581,14 @@
   object-position: top;
   pointer-events: none;
 }
-/* Скрыть приветствие только в штатном снимке home-night, не затрагивая карточки. */
-.nkl-device__screen[data-hide-greeting]::after {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 13%;
-  background: linear-gradient(#0e0f14 45%, #0e1016 82%, transparent);
-  pointer-events: none;
+/* В home-night (600 × 1301) задание между прогрессом и меню, y ≈ 859–1188. */
+.nkl-device__screen[data-hide-task] {
+  background: #0a0a0b;
+}
+.nkl-device__screen[data-hide-task] img {
+  --task-mask: linear-gradient(to bottom, #000 64.8%, transparent 65.8% 92.35%, #000 92.65%);
+  -webkit-mask-image: var(--task-mask);
+  mask-image: var(--task-mask);
 }
 .nkl-device__island {
   position: absolute;

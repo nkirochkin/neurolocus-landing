@@ -110,7 +110,7 @@ export default function NeiroKroytorLand({
   const photo = theme === 'dark' ? img('photo-dark') : img('photo');
 
   const galleryShots = useMemo(
-    () => shots.map((s, i) => ({ hideGreeting: s === 'home' && !shotSrc, src: shotSrc ? shotSrc(s) : `${assetsBase}shots/${s}-night.webp`, ...t.app.shots[i] })),
+    () => shots.map((s, i) => ({ hideTask: s === 'home' && !shotSrc, src: shotSrc ? shotSrc(s) : `${assetsBase}shots/${s}-night.webp`, ...t.app.shots[i] })),
     [t, shotSrc, assetsBase],
   );
 
