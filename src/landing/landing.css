@@ -619,6 +619,7 @@
   font-weight: 400;
   letter-spacing: -0.035em;
 }
+.nkl-gallery__caption small { font-size: inherit; }
 .nkl-gallery__caption span {
   grid-area: 1 / 1;
   transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
@@ -1584,20 +1585,31 @@
   .nkl-method__about, .nkl-final__top { grid-template-columns: 1fr; row-gap: 28px; }
 }
 @media (min-width: 900px) {
-  .nkl-benefits > .nkl-wrap {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: clamp(32px, 4vw, 64px);
-    align-items: start;
-  }
   .nkl-benefits .nkl-h2 {
-    position: sticky;
-    top: 104px;
-    text-wrap: balance;
+    text-align: center;
     font-size: clamp(32px, 3.2vw, 44px);
     line-height: 1.14;
   }
-  .nkl-benefits__list { margin-top: 0; }
+  .nkl-benefits__list {
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px clamp(16px, 1.7vw, 24px);
+    background: none;
+    padding: 0;
+  }
+  .nkl-benefit {
+    flex-direction: column;
+    align-items: flex-start;
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+    padding: 22px 0 0;
+    gap: 18px;
+    font-size: clamp(16px, 1.32vw, 18px);
+    line-height: 1.45;
+  }
+  .nkl-benefit:nth-child(n+5) > span:last-child { max-width: 13em; text-wrap: balance; }
+  .nkl-benefit__icon { background: var(--surface); }
 
   .nkl-hero { padding: 96px 0 64px; }
   .nkl-hero__layout {
@@ -1623,14 +1635,20 @@
     text-wrap: balance;
   }
   .nkl-hero__media {
-    width: clamp(190px, 35svh, 344px);
+    width: min(100%, clamp(300px, 57svh, 565px));
     margin: 0;
     min-height: 0;
     /* Компенсация прозрачного поля слева от силуэта. */
-    translate: -15% 0;
+    translate: -18% 0;
+  }
+  .nkl-hero__photo {
+    aspect-ratio: 1.27;
+    max-width: none;
+    -webkit-mask-image: linear-gradient(#000 65%, transparent 98%);
+    mask-image: linear-gradient(#000 65%, transparent 98%);
   }
   .nkl-hero__glow { width: 80%; max-width: 400px; }
-  .nkl-hero__quote { margin: max(-24px, -2.5svh) 0 0; max-width: 440px; }
+  .nkl-hero__quote { margin: -1svh 0 0; max-width: 440px; }
   .nkl-quote::before { display: none; }
   .nkl-quote p { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.4; text-wrap: balance; }
   .nkl-hero__cta { width: 100%; margin: 22px 0 0; gap: 12px; max-width: 420px; }
@@ -1647,14 +1665,43 @@
   .nkl-gallery__glow { width: 90%; }
   .nkl-device { box-shadow: 0 10px 24px var(--device-shadow); }
 }
-@media (min-width: 900px) and (max-height: 740px) {
+@media (min-width: 900px) and (max-height: 805px) {
   .nkl-header { height: 64px; }
   .nkl-hero { padding-top: 72px; padding-bottom: 44px; }
-  .nkl-hero__media { width: 33svh; }
+  .nkl-hero__media { width: min(100%, clamp(270px, calc(100svh - 350px), 445px)); }
   .nkl-hero__text .nkl-h1 { font-size: min(4.5vw, 52px); }
   .nkl-hero__text { gap: 10px; }
   .nkl-hero__cta { margin-top: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nkl-gallery__item, .nkl-gallery__caption span, .nkl-dots button { transition: none; }
+}
+
+@media (max-width: 767px) {
+  .nkl-gallery__caption {
+    font-size: 19px;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+  }
+  .nkl-gallery__caption small {
+    display: inline-block;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: 0;
+    color: var(--subtle);
+  }
+  .nkl-gallery-wrap { margin-bottom: 20px; }
+  .nkl-benefits { padding-top: 16px; }
+  .nkl-benefits__list { margin-top: 16px; margin-inline: -6px; padding: 4px 12px; }
+  .nkl-benefit {
+    gap: 10px;
+    padding: clamp(4px, calc(6svh - 35px), 15px) 0;
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+    line-height: 1.22;
+  }
+  .nkl-benefit__icon { width: 32px; height: 32px; }
+}
+@media (max-width: 374px) {
+  .nkl-benefit { padding-block: clamp(4px, calc(6svh - 40px), 12px); }
 }

@@ -74,7 +74,7 @@ export function Gallery({ shots, start, labels }: Props) {
       <h2 className="nkl-gallery__caption" aria-live="polite" aria-atomic="true">
         {shots.map((s, i) => (
           <span key={s.top} aria-hidden={i !== index}>
-            {s.top}<br />{s.sub}
+            {s.top}<br /><small>{s.sub}</small>
           </span>
         ))}
       </h2>

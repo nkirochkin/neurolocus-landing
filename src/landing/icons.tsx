@@ -112,3 +112,9 @@ export const IconMoon = (p: P) => (
     <path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z" />
   </svg>
 );
+
+export const IconBulb = (p: P) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...p}>
+    <path d="M9 17c0-2-2.5-3-2.5-6a5.5 5.5 0 1 1 11 0c0 3-2.5 4-2.5 6H9Zm1 3h4m-3 2h2M12 1v1M4.6 3.6l.9.9M19.4 3.6l-.9.9M2 11h1m18 0h1" />
+  </svg>
+);

@@ -3,12 +3,13 @@ import { flushSync } from 'react-dom';
 import './landing.css';
 import { dict, type Lang } from './i18n';
 import { books, chatMeta, diplomas, shots, START_SHOT, storyAvatars, tv, type ShotName } from './data';
-import { useHeaderState, useInView, useReached, useRevealOnce } from './hooks';
+import { useHeaderState, useMedia, useInView, useReached, useRevealOnce } from './hooks';
 import { Gallery } from './Gallery';
 import { Lightbox } from './Lightbox';
 import {
   IconArrow,
   IconBrain,
+  IconBulb,
   IconCard,
   IconChat,
   IconGift,
@@ -43,7 +44,9 @@ export interface NeiroKroytorLandProps {
   showHeader?: boolean;
 }
 
-const benefitIcons = [IconBrain, IconSearch, IconTimer, IconMoon, IconChat, IconHead, IconLayers];
+const benefitIcons = [IconLayers, IconMoon, IconChat, IconBulb, IconSearch, IconTimer, IconHead, IconBrain];
+const desktopBenefits = [1, 2, 4, 5, 0, 3, 6, 7];
+const mobileBenefits = benefitIcons.map((_, i) => i);
 
 function Stars() {
   return (
@@ -101,6 +104,7 @@ export default function NeiroKroytorLand({
   const finalRef = useRef<HTMLElement>(null);
   const heroCtaRef = useRef<HTMLDivElement>(null);
   const header = useHeaderState();
+  const benefitOrder = useMedia('(min-width: 900px)') ? desktopBenefits : mobileBenefits;
   const finalReached = useReached(finalRef);
   const heroCtaInView = useInView(heroCtaRef);
   const [email, setEmail] = useState('');
@@ -216,10 +220,11 @@ export default function NeiroKroytorLand({
               {t.benefits.title}
             </Reveal>
             <ul className="nkl-benefits__list">
-              {t.benefits.items.map((b, i) => {
+              {benefitOrder.map((i, position) => {
+                const b = t.benefits.items[i];
                 const I = benefitIcons[i];
                 return (
-                  <Reveal as="li" key={b} className="nkl-benefit" delay={i * 0.06}>
+                  <Reveal as="li" key={b} className="nkl-benefit" delay={position * 0.025}>
                     <span className="nkl-benefit__icon">
                       <I />
                     </span>

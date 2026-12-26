@@ -36,14 +36,15 @@ const ru = {
   benefits: {
     title: 'Как на личной сессии. Только 24/7', // homeb_benefits_title
     items: [
-      'Авторская методика, а не советы ИИ-чата',
-      'Найдёте глубинную причину того, что не отпускает неделями',
-      '4 минуты диалога, 15 минут проработки',
-      'Без записи и ожидания, даже в 3 часа ночи',
-      'Расскажете то, что не рассказали бы никому. Конфиденциально',
-      'Персональная проработка: можно выбрать голос Кройтора',
-      'Любой запрос: деньги, отношения, тревога, обида',
-    ], // homeb_benefit_1..7
+      'Любой запрос: деньги, отношения, самооценка, тревога',
+      'Выговоритесь в любое время, даже ночью',
+      'Общайтесь голосом или текстом. Конфиденциально',
+      'Поймёте, что с вами происходит и что делать дальше',
+      'Найдёте глубинную причину того, что долго не отпускает',
+      'Индивидуальная проработка вашего запроса за 15 минут',
+      'Голос Алексея Кройтора ведёт вас, как на живой сессии',
+      'Методология опытного психолога, а не советы ИИ-чата',
+    ], // homeb_benefit_1..8
   },
   reviews: {
     title: '«Как на сессию сходила\nк Алексею Кройтору»', // nk_chat_title
@@ -174,13 +175,14 @@ const en: Dict = {
   benefits: {
     title: 'Like a private session. Only 24/7',
     items: [
-      "The author's method, not AI-chat advice",
-      "Find the root cause of what's been bothering you for weeks",
-      '4 minutes of dialogue, 15 minutes to work through it',
-      'No appointment or waiting, even at 3 a.m.',
-      "Share what you wouldn't tell anyone else. It's confidential.",
-      "A personal practice: you can choose Kroytor's voice",
-      'Any request: money, relationships, anxiety, resentment',
+      'Any topic: money, relationships, self-esteem or anxiety',
+      'Talk things through anytime, even at night',
+      'Speak or type. Your conversation stays private',
+      'Understand what’s happening and what to do next',
+      'Find the root cause of what’s been weighing on you',
+      'A personal 15-minute practice focused on your concern',
+      'Alexey Kroytor’s voice guides you just like in a live session',
+      'An experienced psychologist’s method, not AI chatbot advice',
     ],
   },
   reviews: {
