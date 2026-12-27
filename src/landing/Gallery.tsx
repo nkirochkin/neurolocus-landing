@@ -10,7 +10,8 @@ type Props = {
 };
 
 // Для десктопа смещения в процентах ширины телефона, для мобильного в px.
-const DESKTOP = { dx: [0, 68, 96], scale: [1, 0.81, 0.72], dy: [0, 9.5, 14], opacity: [1, 0.48, 0] };
+// Figma 227:821: центр 220, соседние 185 (сдвиг 120 px = 54.8% ширины, ниже на 39 px = 8% высоты), прозрачность 32%.
+const DESKTOP = { dx: [0, 54.8, 80], scale: [1, 185 / 220, 0.72], dy: [0, 8.02, 12], opacity: [1, 0.32, 0] };
 const MOBILE = { dx: [0, 205, 380, 520], scale: [1, 148 / 172, 130 / 172, 120 / 172], dy: [0, 26, 40, 48], opacity: [1, 1, 0, 0] };
 
 function lerp(arr: number[], t: number) {
@@ -24,7 +25,7 @@ export function Gallery({ shots, start, labels }: Props) {
   const [index, setIndex] = useState(start);
   const [drag, setDrag] = useState(0); // смещение перетаскивания в слайдах
   const isDesktop = useMedia('(min-width: 900px)');
-  const stepPx = isDesktop ? 155 : MOBILE.dx[1];
+  const stepPx = isDesktop ? 120 : MOBILE.dx[1];
   const geo = isDesktop ? DESKTOP : MOBILE;
   const stage = useRef<HTMLDivElement>(null);
   const dragState = useRef<{ x: number; id: number; moved: boolean } | null>(null);

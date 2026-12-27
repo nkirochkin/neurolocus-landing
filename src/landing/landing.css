@@ -1705,3 +1705,144 @@
 @media (max-width: 374px) {
   .nkl-benefit { padding-block: clamp(4px, calc(6svh - 40px), 12px); }
 }
+
+/* =========================================================
+   Десктоп ≥ 1100: первый экран по эскизу Алексея (Figma 227:821).
+   Композиция 1224 × 730 под шапкой, всё в единицах ширины контейнера (cqw),
+   поэтому от 1100 до 1440 экран масштабируется целиком, выше 1440 не растёт.
+   ========================================================= */
+@media (min-width: 1100px) {
+  .nkl-header { height: 80px; }
+  .nkl-header__in { padding-inline: max(40px, calc((100% - 1224px) / 2)); }
+
+  .nkl-hero { padding: 80px 0 0; }
+  .nkl-hero > .nkl-wrap.nkl-hero__layout {
+    display: block;
+    position: relative;
+    width: min(1224px, calc(100% - 80px));
+    max-width: none;
+    padding: 0;
+    margin: 0 auto;
+    container-type: inline-size;
+    height: min(730px, calc((100vw - 80px) * 0.5964));
+  }
+  .nkl-hero__first { display: contents; }
+
+  .nkl-hero__text {
+    position: absolute;
+    left: 0;
+    top: 3.84cqw;
+    width: 44.1cqw;
+    gap: 1.72cqw;
+    z-index: 3;
+  }
+  .nkl-hero__text .nkl-h1 {
+    font-size: 4.575cqw;
+    line-height: 4.9cqw;
+    letter-spacing: -0.025em;
+  }
+  .nkl-hero__lead {
+    font-size: 1.716cqw;
+    line-height: 2.45cqw;
+    max-width: none;
+    color: var(--text-body);
+  }
+
+  .nkl-hero__media {
+    position: absolute;
+    left: 26.31cqw;
+    top: 11.27cqw;
+    width: 39.95cqw;
+    height: 43.46cqw;
+    margin: 0;
+    translate: none;
+    z-index: 1;
+    display: block;
+  }
+  .nkl-hero__glow {
+    left: 50%;
+    top: 2.7cqw;
+    width: 100%;
+    max-width: none;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, var(--hero-glow-1), var(--hero-glow-2) 60%, transparent);
+  }
+  .nkl-hero__photo {
+    position: absolute;
+    left: -10.02%;
+    top: 0;
+    width: 116.77%;
+    aspect-ratio: 571 / 492;
+    max-width: none;
+    margin: 0;
+    -webkit-mask-image: linear-gradient(#000 65.9%, transparent 93.9%);
+    mask-image: linear-gradient(#000 65.9%, transparent 93.9%);
+  }
+
+  .nkl-hero__quote {
+    position: absolute;
+    left: 0;
+    top: 25.65cqw;
+    width: 27.45cqw;
+    max-width: none;
+    margin: 0;
+    gap: 1.31cqw;
+    z-index: 3;
+  }
+  .nkl-hero .nkl-quote::before { display: block; width: 2px; margin-top: 0.16cqw; }
+  .nkl-hero .nkl-quote p { font-size: 1.552cqw; line-height: 2.206cqw; text-wrap: initial; max-width: none; }
+  .nkl-hero .nkl-quote cite { margin-top: 0.82cqw; font-size: 1.144cqw; line-height: 1.634cqw; }
+
+  .nkl-hero__cta {
+    position: absolute;
+    left: 0;
+    top: 40.11cqw;
+    width: 27.45cqw;
+    max-width: none;
+    margin: 0;
+    gap: 1.39cqw;
+    z-index: 3;
+  }
+  .nkl-hero__cta .nkl-btn { width: 100%; height: 4.575cqw; border-radius: 1.13cqw; font-size: max(15px, 1.39cqw); }
+  .nkl-hero__cta .nkl-trust { justify-content: space-between; flex-wrap: nowrap; white-space: nowrap; gap: 6px; font-size: max(10px, 0.98cqw); }
+
+  /* карусель приложения справа */
+  .nkl-hero .nkl-gallery-wrap {
+    position: absolute;
+    left: 65.28cqw;
+    top: 3.76cqw;
+    width: 34.4cqw;
+    height: 50cqw;
+    margin: 0;
+    --phone: 17.97cqw;
+  }
+  .nkl-hero .nkl-gallery__caption {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4.2cqw;
+    margin: 0;
+    padding: 0;
+    font-size: 1.562cqw;
+    line-height: 2.04cqw;
+  }
+  .nkl-hero .nkl-gallery__caption small { font-size: 1.25cqw; line-height: 1.716cqw; margin-top: 0.33cqw; }
+  .nkl-hero .nkl-gallery {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 6.21cqw;
+    height: 39.7cqw;
+    margin: 0;
+  }
+  .nkl-hero .nkl-gallery::before { display: none; }
+  .nkl-hero .nkl-gallery__item { top: 0; }
+  .nkl-hero .nkl-gallery__glow { width: 39cqw; height: 32cqw; top: 54%; background: var(--glow); filter: blur(6.3cqw); }
+  .nkl-hero .nkl-device { border-width: max(1.3px, 0.14cqw); padding: calc(2.6% - max(1.3px, 0.14cqw)); box-shadow: 0 2.08cqw 4.17cqw var(--device-shadow); }
+  .nkl-hero .nkl-gallery__controls { position: absolute; left: 0; right: 0; top: 47.8cqw; margin: 0; justify-content: center; }
+  .nkl-hero .nkl-gallery__arrow { display: none; }
+  .nkl-hero .nkl-dots { gap: 0.47cqw; margin: 0; }
+  .nkl-hero .nkl-dots button { height: 6px; }
+  .nkl-hero .nkl-dots button[aria-current='true'] { width: 19px; background: var(--dot-active); }
+}
+.nkl { --hero-glow-1: rgba(255, 255, 255, 0.8); --hero-glow-2: rgba(255, 255, 255, 0.3); --dot-active: #172048; }
+.nkl[data-theme='dark'] { --hero-glow-1: rgba(64, 74, 110, 0.55); --hero-glow-2: rgba(31, 36, 56, 0.25); --dot-active: #e9e3d8; }
