@@ -11,6 +11,7 @@ import {
   IconBrain,
   IconBulb,
   IconCard,
+  IconCertificate,
   IconChat,
   IconGift,
   IconHead,
@@ -38,6 +39,8 @@ export interface NeiroKroytorLandProps {
   onYandex?: () => void;
   /** Где лежат картинки (по умолчанию /landing/). */
   assetsBase?: string;
+  /** Ссылка на свидетельство РЦИС. Без неё плашка информационная. */
+  certificateUrl?: string;
   /** Адрес экрана приложения в галерее. По умолчанию {assetsBase}shots/{name}-night.webp */
   shotSrc?: (name: ShotName) => string;
   /** Показывать ли собственную шапку лендинга. */
@@ -97,9 +100,20 @@ export default function NeiroKroytorLand({
   onYandex,
   assetsBase = '/landing/',
   showHeader = true,
+  certificateUrl,
   shotSrc,
 }: NeiroKroytorLandProps) {
   const t = dict[lang];
+  const certificate = (
+    <>
+      <span className="nkl-certificate__icon"><IconCertificate /></span>
+      <span>
+        <strong>{t.method.registration}</strong>
+        <span>{certificateUrl ? t.method.openCertificate : t.method.certificate}</span>
+      </span>
+      {certificateUrl && <IconArrow className="nkl-certificate__arrow" />}
+    </>
+  );
   const root = useRef<HTMLDivElement>(null);
   const finalRef = useRef<HTMLElement>(null);
   const heroCtaRef = useRef<HTMLDivElement>(null);
@@ -329,6 +343,15 @@ export default function NeiroKroytorLand({
                     <p>{b.text}</p>
                   </Reveal>
                 ))}
+                <Reveal>
+                  {certificateUrl ? (
+                    <a className="nkl-certificate" href={certificateUrl} target="_blank" rel="noopener noreferrer">
+                      {certificate}
+                    </a>
+                  ) : (
+                    <div className="nkl-certificate">{certificate}</div>
+                  )}
+                </Reveal>
               </div>
             </div>
           </div>

@@ -118,3 +118,11 @@ export const IconBulb = (p: P) => (
     <path d="M9 17c0-2-2.5-3-2.5-6a5.5 5.5 0 1 1 11 0c0 3-2.5 4-2.5 6H9Zm1 3h4m-3 2h2M12 1v1M4.6 3.6l.9.9M19.4 3.6l-.9.9M2 11h1m18 0h1" />
   </svg>
 );
+
+export const IconCertificate = (p: P) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden {...p}>
+    <path d="M10 21H4V3h15v8M7 7h9M7 10h5" />
+    <circle cx="16.5" cy="15" r="2.6" />
+    <path d="M12 21v-1a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v1z" />
+  </svg>
+);
