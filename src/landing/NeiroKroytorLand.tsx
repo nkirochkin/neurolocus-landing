@@ -39,7 +39,7 @@ export interface NeiroKroytorLandProps {
   onYandex?: () => void;
   /** Где лежат картинки (по умолчанию /landing/). */
   assetsBase?: string;
-  /** Ссылка на свидетельство РЦИС. Без неё плашка информационная. */
+  /** Ссылка на свидетельство РЦИС. Пустая строка отключает ссылку. */
   certificateUrl?: string;
   /** Адрес экрана приложения в галерее. По умолчанию {assetsBase}shots/{name}-night.webp */
   shotSrc?: (name: ShotName) => string;
@@ -100,7 +100,7 @@ export default function NeiroKroytorLand({
   onYandex,
   assetsBase = '/landing/',
   showHeader = true,
-  certificateUrl,
+  certificateUrl = `${assetsBase}rcisCert.pdf`,
   shotSrc,
 }: NeiroKroytorLandProps) {
   const t = dict[lang];
