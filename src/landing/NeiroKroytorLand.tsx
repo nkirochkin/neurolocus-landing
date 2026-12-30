@@ -104,6 +104,15 @@ export default function NeiroKroytorLand({
   shotSrc,
 }: NeiroKroytorLandProps) {
   const t = dict[lang];
+  const certificate = (
+    <>
+      <span className="nkl-certificate__icon"><IconCertificate /></span>
+      <span>
+        <strong>{t.method.registration}</strong>
+        {t.method.certificate}
+      </span>
+    </>
+  );
   const root = useRef<HTMLDivElement>(null);
   const finalRef = useRef<HTMLElement>(null);
   const heroCtaRef = useRef<HTMLDivElement>(null);
@@ -333,16 +342,14 @@ export default function NeiroKroytorLand({
                     <p>{b.text}</p>
                   </Reveal>
                 ))}
-                <Reveal className="nkl-certificate">
-                  <span className="nkl-certificate__icon"><IconCertificate /></span>
-                  <div>
-                    <strong>{t.method.registration}</strong>
-                    {certificateUrl ? (
-                      <a href={certificateUrl} target="_blank" rel="noopener noreferrer">
-                        {t.method.certificate}
-                      </a>
-                    ) : t.method.certificate}
-                  </div>
+                <Reveal>
+                  {certificateUrl ? (
+                    <a className="nkl-certificate" href={certificateUrl} target="_blank" rel="noopener noreferrer">
+                      {certificate}
+                    </a>
+                  ) : (
+                    <div className="nkl-certificate">{certificate}</div>
+                  )}
                 </Reveal>
               </div>
             </div>

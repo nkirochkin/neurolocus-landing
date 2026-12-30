@@ -1865,7 +1865,7 @@
   font-size: 16px;
   font-weight: 500;
   line-height: 22px;
-  color: var(--text);
+  color: var(--icon);
 }
 .nkl-certificate__icon {
   display: grid;
@@ -1878,14 +1878,8 @@
   background: var(--bg);
 }
 .nkl-certificate__icon svg { width: 58%; }
-.nkl .nkl-certificate a {
-  color: var(--btn);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
-}
-.nkl .nkl-certificate a:hover { text-decoration-color: currentColor; }
+.nkl a.nkl-certificate:hover { background: var(--panel); }
+.nkl a.nkl-certificate:focus-visible { outline: 2px solid var(--icon); outline-offset: 3px; }
 @media (min-width: 768px) {
   .nkl .nkl-certificate {
     gap: 16px;
