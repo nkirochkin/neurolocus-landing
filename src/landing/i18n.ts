@@ -97,9 +97,8 @@ const ru = {
       { title: 'Методика простыми словами', text: 'Без многолетних походов к психологу и пересказа всего детства. Метод Кройтора переобучает бессознательное, чтобы вы могли почувствовать себя лучше уже здесь и сейчас.' },
       { title: 'Авторское приложение', text: 'В приложении собраны лучшие методики Алексея для самостоятельного применения. Они помогают разобраться в конкретной ситуации здесь и сейчас – без записи и ожидания.' },
     ],
-    registration: 'Методология Кройтора',
-    certificate: 'Регистрация в РЦИС',
-    openCertificate: 'Свидетельство РЦИС',
+    registration: 'АВТОРСКАЯ МЕТОДИКА',
+    certificate: 'Зарегистрирована в Российском центре оборота прав на результаты творческой деятельности (РЦИС)',
     books: 'Книги Алексея',
     tv: 'Эфиры на ТВ', // nk_tv_title
     diplomas: 'Дипломы и сертификаты', // nk_diplomas_title
@@ -239,9 +238,8 @@ const en: Dict = {
       { title: 'The method in plain words', text: 'No years of therapy and no retelling your whole childhood. The Kroytor method retrains the unconscious so you can feel better right here and now.' },
       { title: "The author's app", text: "The app gathers Alexey's best methods for using on your own. They help you sort out a specific situation here and now, with no booking and no waiting." },
     ],
-    registration: 'Kroytor’s methodology',
-    certificate: 'RCIS registration',
-    openCertificate: 'RCIS certificate',
+    registration: 'AUTHOR’S METHOD',
+    certificate: 'Registered with the Russian Center for the Circulation of Rights to Creative Works (RCIS)',
     books: "Alexey's books",
     tv: 'On TV',
     diplomas: 'Diplomas and certificates',
