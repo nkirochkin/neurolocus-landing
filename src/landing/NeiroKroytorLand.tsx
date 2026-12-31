@@ -11,7 +11,6 @@ import {
   IconBrain,
   IconBulb,
   IconCard,
-  IconCertificate,
   IconChat,
   IconGift,
   IconHead,
@@ -106,11 +105,19 @@ export default function NeiroKroytorLand({
   const t = dict[lang];
   const certificate = (
     <>
-      <span className="nkl-certificate__icon"><IconCertificate /></span>
-      <span>
-        <strong>{t.method.registration}</strong>
-        {t.method.certificate}
-      </span>
+      <span
+        aria-hidden="true"
+        className="nkl-certificate__mark"
+        style={{ ['--rcis-mark' as string]: `url("${assetsBase}rcis-mark.png")` }}
+      />
+      <strong>{t.method.registration}</strong>
+      <span className="nkl-certificate__text">{t.method.certificate}</span>
+      {certificateUrl && (
+        <span className="nkl-certificate__link">
+          {t.method.certificateLabel}
+          <span>№ 0859-349-495 <IconArrow /></span>
+        </span>
+      )}
     </>
   );
   const root = useRef<HTMLDivElement>(null);

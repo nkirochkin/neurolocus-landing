@@ -98,6 +98,7 @@ const ru = {
       { title: 'Авторское приложение', text: 'В приложении собраны лучшие методики Алексея для самостоятельного применения. Они помогают разобраться в конкретной ситуации здесь и сейчас – без записи и ожидания.' },
     ],
     registration: 'Авторская методика',
+    certificateLabel: 'Свидетельство РЦИС',
     certificate: 'Зарегистрирована в Российском центре оборота прав на результаты творческой деятельности (РЦИС)',
     books: 'Книги Алексея',
     tv: 'Эфиры на ТВ', // nk_tv_title
@@ -239,6 +240,7 @@ const en: Dict = {
       { title: "The author's app", text: "The app gathers Alexey's best methods for using on your own. They help you sort out a specific situation here and now, with no booking and no waiting." },
     ],
     registration: 'Author’s method',
+    certificateLabel: 'RCIS certificate',
     certificate: 'Registered with the Russian Center for the Circulation of Rights to Creative Works (RCIS)',
     books: "Alexey's books",
     tv: 'On TV',
